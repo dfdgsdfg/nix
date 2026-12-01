@@ -59,13 +59,13 @@ let
     in
     pkgs.stdenvNoCC.mkDerivation rec {
       pname = "openemux";
-      version = "1.24.0";
+      version = "1.25.0";
 
       src = pkgs.fetchFromGitHub {
         owner = "guilhermefeitosa66";
         repo = "OpenEmux";
         rev = "v${version}";
-        hash = "sha256-TgpynovlVRXu1X26MG9A9wKL6g4D9mdAeuVT8QTCrb0=";
+        hash = "sha256-7Y7aJ4+0mUeuYxMkgo5zdE6nxmaTZojCzUvYPx8JN8U=";
       };
 
       nativeBuildInputs = [ pkgs.makeWrapper ];
