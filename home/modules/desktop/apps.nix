@@ -39,10 +39,10 @@ let
   rustdesk =
     let
       pname = "rustdesk";
-      version = "1.5.3";
+      version = "1.5.4";
       src = pkgs.fetchurl {
         url = "https://github.com/rustdesk/rustdesk/releases/download/${version}/rustdesk-${version}-x86_64.AppImage";
-        hash = "sha256-/3//II/tIY/J+JVFejbMLdMf77+uBGGie1Tz05EgRQY=";
+        hash = "sha256-RH0/Ms1ioK8cBswiHepXjkRHWuGJFcsaGJnqPMlW6YQ=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
@@ -74,10 +74,10 @@ let
   orca =
     let
       pname = "orca";
-      version = "1.4.285";
+      version = "1.4.295";
       src = pkgs.fetchurl {
         url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-        hash = "sha256-vV5rlbai7HYnbxGpOmLb3m7FgGFBJ1jvp/yTc3kcCRc=";
+        hash = "sha256-nvrofSnWN/m9c0Ar0BTx0taaGDZZoYqvxfp2AZiJA9w=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;

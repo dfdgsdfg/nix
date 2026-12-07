@@ -62,16 +62,16 @@ let
   terraformRelease = selectRelease "terraform" {
     x86_64-linux = {
       asset = "linux_amd64";
-      hash = "sha256-5vFrLwsTfuVynKqMTnmjuuTuJhrNGYofz6hYSmKWYFs=";
+      hash = "sha256-wCDaPiuearFIQRkDS/5CM6orFmn8EOJFXt3tAgzNBRA=";
     };
     aarch64-darwin = {
       asset = "darwin_arm64";
-      hash = "sha256-2gx+8nipETR4YnWOdXOlkHNl5mSFwmN89cIXxeInmS4=";
+      hash = "sha256-HsgYaU9JBaAW802vEx6m6KBY0cj7Ax7KO2OhnR8i0YQ=";
     };
   };
   terraform = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "terraform";
-    version = "1.17.2";
+    version = "1.17.3";
 
     src = pkgs.fetchurl {
       url = "https://releases.hashicorp.com/terraform/${version}/terraform_${version}_${terraformRelease.asset}.zip";
@@ -102,16 +102,16 @@ let
   codexRelease = selectRelease "codex" {
     x86_64-linux = {
       target = "x86_64-unknown-linux-musl";
-      hash = "sha256-Y+OwAGXtf2IWbQUi4X9mPLhmox2A0D5jNlSC7TSh2ZE=";
+      hash = "sha256-w1TQhxRSFUnxt/aN4AwezqsWcu9iH0IegDugVqelEBM=";
     };
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-CXABbUggmgnEA5E5Yp7Xm0oxxePYZOeSwENBnZj6ZGY=";
+      hash = "sha256-YGE/T5LTGf/DBluMB7sTOQaerse44pBQxprtH1kiTvU=";
     };
   };
   codex = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "codex";
-    version = "0.172.0";
+    version = "0.174.0";
 
     src = pkgs.fetchurl {
       url = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-package-${codexRelease.target}.tar.gz";
@@ -239,11 +239,11 @@ let
 
   telegram = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "telegram-desktop";
-    version = "7.4.7";
+    version = "7.5.1";
 
     src = pkgs.fetchurl {
       url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/td-setup-linux-x64-${version}.tar.xz";
-      hash = "sha256-wFEgvERa41xfQBw483RiaB9phRcqcwZ4kASMy97lUes=";
+      hash = "sha256-Y5eNuD3n4XRnTbAxjbOtiaxde+NVzYk8gQFwlYNRNIU=";
     };
 
     # patchelf 0.15 moves .init without fixing Telegram's startup call.
@@ -280,10 +280,10 @@ let
   tether =
     let
       pname = "tether";
-      version = "0.3.6";
+      version = "0.3.9";
       src = pkgs.fetchurl {
         url = "https://github.com/zackb/tether/releases/download/v${version}/tether-${version}-x86_64.AppImage";
-        hash = "sha256-y57bZx4ekhCLI+mDjzhQ/CGvCB96At6UipqeDc3PbXI=";
+        hash = "sha256-7gnqHfK40VotDAfEP1v2Az5nMcbzxVMfbagZMwGfb+M=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
@@ -314,7 +314,7 @@ let
 
   zed = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "zed-editor";
-    version = "1.30.2";
+    version = "1.31.0";
 
     nativeBuildInputs = [
       pkgs.autoPatchelfHook
@@ -338,7 +338,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/zed-industries/zed/releases/download/v${version}/zed-linux-x86_64.tar.gz";
-      hash = "sha256-IQ5qCNxTQxIyVN+pud16boKOasKxD5jNTtG9fWjMot8=";
+      hash = "sha256-JMPn0AsGJx6fINcfS5v/mAnmoC2E9Nwowy+aqJwyK7c=";
     };
 
     installPhase = ''

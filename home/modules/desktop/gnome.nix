@@ -2,22 +2,14 @@
 
 let
   autoMoveWindowsUuid = "auto-move-windows@gnome-shell-extensions.gcampax.github.com";
-  autoMoveWindows = pkgs.gnomeExtensions.auto-move-windows.overrideAttrs (_: rec {
-    version = "78";
-    src = pkgs.fetchzip {
-      url = "https://extensions.gnome.org/extension-data/auto-move-windowsgnome-shell-extensions.gcampax.github.com.v${version}.shell-extension.zip";
-      hash = "sha256-2rqCLCmr6sToULeDxIq0+nOtnNgULsq/rOlMuUvfeEc=";
-      stripRoot = false;
-    };
-  });
 in
 {
-  home.packages = [
-    autoMoveWindows
+  home.packages = with pkgs; [
+    gnomeExtensions.auto-move-windows
   ];
 
   home.file.".local/share/gnome-shell/extensions/${autoMoveWindowsUuid}".source =
-    "${autoMoveWindows}/share/gnome-shell/extensions/${autoMoveWindowsUuid}";
+    "${pkgs.gnomeExtensions.auto-move-windows}/share/gnome-shell/extensions/${autoMoveWindowsUuid}";
 
   dconf.settings = {
     "org/gnome/desktop/session" = {
