@@ -46,7 +46,6 @@
       ],
       "automerge": false,
       "matchDepNames": [
-        "!can1357/oh-my-pi",
         "!stablyai/orca",
         "!rustdesk/rustdesk",
         "!xtool-org/xtool",
@@ -76,7 +75,6 @@
         "custom.regex"
       ],
       "matchDepNames": [
-        "can1357/oh-my-pi",
         "stablyai/orca",
         "rustdesk/rustdesk",
         "xtool-org/xtool",
@@ -98,7 +96,6 @@
         "fileFilters": [
           "home/modules/desktop/apps.nix",
           "home/modules/desktop/dev.nix",
-          "home/modules/omp/default.nix",
           "home/packages/upstream-binaries.nix"
         ],
         "executionMode": "branch"
@@ -136,7 +133,7 @@
       "customType": "regex",
       "description": "GitHub release versions used by fetchurl packages",
       "managerFilePatterns": [
-        "/^home\\/(modules\\/(omp\\/default|desktop\\/(apps|dev|games))|packages\\/upstream-binaries)\\.nix$/"
+        "/^home\\/(modules\\/desktop\\/(apps|dev|games)|packages\\/upstream-binaries)\\.nix$/"
       ],
       "matchStrings": [
         "version = \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\";\\s*src = pkgs\\.fetchurl \\{\\s*url = \"https://github\\.com/(?<depName>[^\"/]+/[^\"/]+)/releases/download/(?:v|rust-v)?\\$\\{version\\}/"

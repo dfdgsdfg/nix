@@ -39,6 +39,18 @@ namespace displays the Nix store owner as `nobody`, which OpenSSH rejects for
 this config file. Change SSH settings in `home/modules/ssh` or
 `home/profiles/ssh.nix`; activation replaces local edits to `~/.ssh/config`.
 
+## Rex on sg-lenovo
+
+Home Manager runs the personal Rex server as a systemd user service on
+`sg-lenovo`. The NixOS configuration keeps the user manager running between
+logins so Rex sessions stay available.
+
+After applying the system and Home Manager configurations, check the service
+with `systemctl --user status rex` and list sessions with `rex ls`.
+Connect from a Rex client over the existing SSH service with
+`ssh://dididi@sg-lenovo`, using the hostname or address reachable from the
+client. [Rex remote access documentation](https://www.superlogical.com/rex/docs/linux/remote-access#ssh)
+
 ## Checks
 
 ```bash
@@ -61,6 +73,11 @@ concurrent PR creation are unlimited. Individual dependency updates require thre
 days of release age where available. Native Nix `flake.lock` maintenance is exempt
 from that delay; channel and individual dependency upgrades retain it. Major
 upgrades require Dependency Dashboard approval, and merging remains manual.
+
+On `sg-lenovo`, the patched Kime package and its GTK4 module use the
+`nixpkgs-kime` revision in `flake.nix` so regular lock updates reuse their
+existing Nix store outputs. Change that revision when deliberately rebuilding
+Kime against a newer package set.
 
 Supported upstream binary updates run `scripts/renovate-release-hashes.py` through
 Renovate's `postUpgradeTasks` before committing. The hook downloads the updated
@@ -149,19 +166,17 @@ SSH profile, SOPS secrets, Git identity include, fish credential loading, age
 key environment variable, and encrypted jj identity on Darwin and Linux. Common tooling remains in
 `home/home.nix`.
 
-Personal credentials use machine-independent names: `personal-codex`,
-`personal-pi`, and `personal-omp`. Codex reads `secrets/codex.yaml`; Pi and OMP
-read separate entries in `secrets/personal-agents.yaml`. Each client shares its
-own credential across personal machines and has a distinct runtime file and
-OS keychain entry (`omniroute-personal-<client>`). The helpers seed Darwin
-Keychain or Linux Secret Service from the private SOPS paths.
+Codex and Pi use machine-independent OmniRoute credential names
+`personal-codex` and `personal-pi`. Codex reads `secrets/codex.yaml`, and Pi
+reads `secrets/personal-agents.yaml`. Each client shares its own credential
+across personal machines and has a distinct runtime file and OS keychain
+entry. The helpers seed Darwin Keychain or Linux Secret Service from the
+private SOPS paths.
 
-OmniRoute uses the same `personal-codex`, `personal-pi`, and `personal-omp`
-key names. Codex is restricted to the managed subscription model routes;
-Pi and OMP have separate operator route grants and usage attribution. The old
-`api` Codex profile is retained locally for compatibility; activation seeds
-`omni-api` from its managed OmniRoute settings without changing default login
-configuration.
+Codex is restricted to the managed subscription model routes. Pi has its own
+operator route grants and usage attribution. The old `api` Codex profile is
+retained locally for compatibility; activation seeds `omni-api` from its
+managed OmniRoute settings without changing default login configuration.
 
 The `omni-api` profile has separate `omni-scout`, `omni-explorer`,
 `omni-worker`, and `omni-powerhouse` roles. Its developer instructions map

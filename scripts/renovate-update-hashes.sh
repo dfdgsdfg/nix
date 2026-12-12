@@ -71,7 +71,7 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 # and nix-darwin system (Darwin evaluates fine on Linux), plus the
 # upstream-binaries package set for each platform it supports. The latter is
 # needed because per-platform releases (terraform, codex, herdr) are not part
-# of every closure; OMP's Darwin release is not part of any closure at all.
+# of every closure.
 cat >"$work/roots.nix" <<'EOF'
 { flake }:
 let
@@ -107,41 +107,8 @@ let
       )
     )
   ) systems;
-
-  # OMP is not installed on Darwin, so its Darwin release is in no closure.
-  # Evaluate the module with Darwin pkgs that claim not to be Darwin so that
-  # `home.packages` contains the package, then take its source FOD.
-  ompDarwin =
-    let
-      pkgs = pkgsFor "aarch64-darwin";
-      fake = pkgs // {
-        stdenv = pkgs.stdenv // {
-          hostPlatform = pkgs.stdenv.hostPlatform // {
-            isDarwin = false;
-          };
-        };
-      };
-      module = import (self.outPath + "/home/modules/omp/default.nix") {
-        config = {
-          modules.omp.enable = true;
-          home.homeDirectory = "/nonexistent";
-        };
-        inherit lib;
-        pkgs = fake;
-      };
-      result = builtins.tryEval (
-        let
-          drvs = map (p: p.src.drvPath) module.config.content.home.packages;
-        in
-        builtins.deepSeq drvs drvs
-      );
-    in
-    if result.success then
-      result.value
-    else
-      builtins.trace "warning: could not evaluate OMP's aarch64-darwin release" [ ];
 in
-map strip (closures ++ upstreamBinaries ++ ompDarwin)
+map strip (closures ++ upstreamBinaries)
 EOF
 
 # One JSON object per fixed-output derivation in a `nix derivation show -r`

@@ -43,7 +43,7 @@ class HashUpdates(unittest.TestCase):
                     return FAKE
                 HOOK.refresh([upgrade], root, fetch)
                 after = target.read_text()
-                expected = 2 if dep in ("can1357/oh-my-pi", "herdrdev/herdr", "hashicorp/terraform", "openai/codex") else 1
+                expected = 2 if dep in ("herdrdev/herdr", "hashicorp/terraform", "openai/codex") else 1
                 self.assertEqual(len(urls), expected)
                 self.assertEqual(after.count(FAKE), expected)
                 self.assertEqual(re.sub(HOOK.HASH, "HASH", before), re.sub(HOOK.HASH, "HASH", after))
@@ -54,7 +54,7 @@ class HashUpdates(unittest.TestCase):
     def test_failed_second_platform_does_not_write(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            update = self.fixture("can1357/oh-my-pi", root)
+            update = self.fixture("hashicorp/terraform", root)
             target = root / update["packageFile"]
             before = target.read_text()
             def fetch(url):

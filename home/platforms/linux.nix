@@ -1,8 +1,7 @@
-{ lib, pkgs, inputs, ... }:
+{ pkgs, inputs, ... }:
 
 let
   stablePkgs = import inputs.nixpkgs { system = pkgs.stdenv.hostPlatform.system; };
-  upstreamBinaries = import ../packages/upstream-binaries.nix { inherit lib pkgs; };
 in
 {
   # Linux uses the common ordered PATH, followed by inherited Nix profiles and
@@ -45,6 +44,4 @@ in
       ${pkgs.gtk3}/bin/gtk-update-icon-cache --force "$iconThemeDir"
     fi
   '';
-
-  modules.omp.apiKeyCommand = lib.mkDefault "!secret-tool lookup service omniroute client $HOSTNAME-omp";
 }

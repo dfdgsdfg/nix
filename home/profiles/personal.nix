@@ -71,13 +71,6 @@ in
       path = "${config.xdg.configHome}/omniroute/personal-pi.key";
       mode = "0400";
     };
-    secrets."personal-omp" = {
-      format = "yaml";
-      sopsFile = personalAgentsSecrets;
-      key = "personal-omp";
-      path = "${config.xdg.configHome}/omniroute/personal-omp.key";
-      mode = "0400";
-    };
     secrets."git/config-user" = {
       format = "yaml";
       sopsFile = homeSecrets;
@@ -127,12 +120,6 @@ in
     service = "omniroute-personal-pi";
     client = "personal-pi";
     label = "OmniRoute personal Pi";
-  };
-  modules.omp.apiKeyCommand = mkKeychainCommand {
-    keyPath = config.sops.secrets."personal-omp".path;
-    service = "omniroute-personal-omp";
-    client = "personal-omp";
-    label = "OmniRoute personal OMP";
   };
 
   programs.fish.shellInit = lib.mkAfter ''

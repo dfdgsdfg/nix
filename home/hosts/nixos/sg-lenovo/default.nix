@@ -1,11 +1,14 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
     ../../../packages
     ../../../profiles/nixos/desktop.nix
     ../../../profiles/personal.nix
+    inputs.rex.homeManagerModules.default
   ];
+
+  services.rex.enable = true;
 
   modules.packages = {
     core.enable = true;

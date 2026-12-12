@@ -15,7 +15,6 @@ import subprocess
 UPSTREAM = "home/packages/upstream-binaries.nix"
 # depName -> (packageFile, pname, optional release-table marker)
 PACKAGES = {
-    "can1357/oh-my-pi": ("home/modules/omp/default.nix", "omp", "  release ="),
     "stablyai/orca": ("home/modules/desktop/apps.nix", "orca", None),
     "rustdesk/rustdesk": ("home/modules/desktop/apps.nix", "rustdesk", None),
     "xtool-org/xtool": ("home/modules/desktop/dev.nix", "xtool", None),
@@ -62,9 +61,8 @@ def source_hashes(text, dep, version):
         url_match = re.search(r'src\s*=\s*pkgs\.fetchurl\s*\{\s*url\s*=\s*"([^"\n]+)";', body)
         if not url_match:
             raise ValueError(f"Missing fetchurl for {pname}")
+        prefix = {"codex": "codexRelease", "terraform": "terraformRelease"}[pname]
         for release in releases:
-            # Names used by the three existing platform selectors.
-            prefix = {"omp": "release", "codex": "codexRelease", "terraform": "terraformRelease"}[pname]
             url = url_match[1].replace(
                 "${" + prefix + "." + release["field"] + "}", release["value"]
             )

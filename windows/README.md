@@ -121,15 +121,10 @@ sops -d --extract '["personal-pi"]' secrets\personal-agents.yaml
 
 ### Adding another agent
 
-`codex` and `omp` are not wired up yet. The pattern is the same, but their merge
-semantics differ and each needs its own adapter:
-
-- **codex** — `~/.codex/config.toml`, merged per key by
-  `home/modules/codex/merge-config.py` across the top level plus the `[agents]`
-  and `[features]` sections. Its API key goes through a structured
-  `auth.command` table, not a `!command` string.
-- **omp** — `~/.omp/agent/config.yml` and `models.yml`, merged by whole
-  top-level YAML block in `home/modules/omp/merge-config.py`.
+Codex needs its own adapter for `~/.codex/config.toml`.
+`home/modules/codex/merge-config.py` merges keys across the top level plus the
+`[agents]` and `[features]` sections. It configures the API key through a
+structured `auth.command` table.
 
 ## Not verified yet
 

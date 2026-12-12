@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   pkgsUnstable,
@@ -8,6 +9,10 @@
 
 let
   cloudflareSecrets = ../../../../secrets/cloudflare.yaml;
+  kimePkgs = import inputs.nixpkgs-kime {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    overlays = [ (import ../../../overlays/kime.nix) ];
+  };
 in
 {
   imports = [
@@ -24,7 +29,7 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
   networking.hostName = "sg-lenovo";
   nixpkgs.overlays = [
-    (import ../../../overlays/kime.nix)
+    (_: _: { inherit (kimePkgs) kime; })
   ];
   networking.firewall.allowedTCPPorts = [
     3389 # GNOME Remote Desktop (RDP)
@@ -129,6 +134,8 @@ in
   };
 
   users.users.dididi = {
+    # Keep the personal Rex server running between logins.
+    linger = true;
     extraGroups = [
       "networkmanager"
       "wheel"
