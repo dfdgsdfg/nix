@@ -141,10 +141,10 @@ let
   buzz =
     let
       pname = "buzz";
-      version = "1.0.11";
+      version = "1.0.14";
       src = pkgs.fetchurl {
         url = "https://github.com/block/buzz-app/releases/download/v${version}/Buzz_${version}_x86_64.AppImage";
-        hash = "sha256-/kGHsMtwbPA32oAaSFqzXUhd8caMHB4Bn+mKlZZT/vY=";
+        hash = "sha256-lbED/mIkTo16WcqTrvR+RI/+0YMNYkB9RBy07zTfkMU=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
