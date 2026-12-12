@@ -39,10 +39,10 @@ let
   rustdesk =
     let
       pname = "rustdesk";
-      version = "1.5.4";
+      version = "1.5.5";
       src = pkgs.fetchurl {
         url = "https://github.com/rustdesk/rustdesk/releases/download/${version}/rustdesk-${version}-x86_64.AppImage";
-        hash = "sha256-RH0/Ms1ioK8cBswiHepXjkRHWuGJFcsaGJnqPMlW6YQ=";
+        hash = "sha256-m6nk+ElW3b5yGZh20rFDgOre9MYEoObSAzZ8CpGkbfM=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
