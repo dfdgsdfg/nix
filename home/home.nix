@@ -356,7 +356,6 @@ in
       "${config.home.homeDirectory}/Library/Android/sdk/tools"
       "${config.home.homeDirectory}/Library/Android/sdk/tools/bin"
       "${config.home.homeDirectory}/Library/Android/sdk/platform-tools"
-      "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
     ]))
     (lib.mkOrder pathOrder.compilerWrapper [
       "${ccacheWrappers}/bin"

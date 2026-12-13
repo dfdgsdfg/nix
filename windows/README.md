@@ -61,8 +61,8 @@ pwsh -File windows\bootstrap.ps1 -SkipPackages
 
 | File | Purpose |
 |---|---|
-| `packages/winget.json` | 15 intentionally installed packages; what `winget import` applies |
-| `packages/winget-full.json` | Raw `winget export` for reference |
+| `packages/winget.json` | Curated package list for `winget import` |
+| `packages/winget-full.json` | `winget export` snapshot for reference |
 | `packages/scoop.json` | `scoop export` output |
 
 `winget.json` drops transitive runtimes (`Microsoft.VCRedist*`, `VCLibs`,

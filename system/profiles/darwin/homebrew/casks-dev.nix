@@ -8,7 +8,6 @@
       "hex-fiend"
       "stablyai/orca/orca"
       "orbstack"
-      "visual-studio-code"
     ];
   };
 }
