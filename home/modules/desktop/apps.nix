@@ -131,7 +131,6 @@ in
    vscode
    discord
    slack
-   upstreamBinaries.buzz
    upstreamBinaries.telegram
    upstreamBinaries.zed
    bitwarden-desktop
@@ -157,8 +156,6 @@ in
     source = "${orca}/bin/orca-ide";
     force = true;
   };
-
-  xdg.mimeApps.defaultApplications."x-scheme-handler/buzz" = [ "Buzz.desktop" ];
 
   xdg.desktopEntries.LocalSend = {
     name = "LocalSend";
