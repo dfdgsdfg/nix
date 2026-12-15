@@ -144,8 +144,8 @@ and refreshes it after rotation. Darwin uses login Keychain; Linux requires an
 unlocked Secret Service accessible through `secret-tool`.
 Credentials are never written to the Nix store or the profile TOML.
 
-Spark 5.3/high `scout`, Sol 6.1/medium `explorer`, Sol 6.1/high Main, and
-Astra 6/xhigh `powerhouse` do not pin a service tier. Luna 6/high `worker`
+Spark 5.3/high `scout`, Sol 6.2/medium `explorer`, Sol 6.2/high Main, and
+Astra 6.3/xhigh `powerhouse` do not pin a service tier. Luna 6/high `worker`
 uses Fast mode. The OmniRoute profile derives the same roles with `omni-` names
 and `model/` model IDs.
 

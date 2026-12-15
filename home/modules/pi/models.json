@@ -6,8 +6,8 @@
       "apiKey": "!security find-generic-password -a \"$USER\" -s \"omniroute-personal-pi\" -w",
       "models": [
         {
-          "id": "model/gpt-6.2-astra",
-          "name": "GPT-6.2 Astra identity",
+          "id": "model/gpt-6.3-astra",
+          "name": "GPT-6.3 Astra identity",
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,

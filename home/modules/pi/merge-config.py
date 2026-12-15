@@ -18,7 +18,7 @@ SETTINGS_MANAGED = {
     "enabledModels": [
         "omni/model/gpt-6.2-sol",
         "omni/model/gpt-6-luna",
-        "omni/model/gpt-6.2-astra",
+        "omni/model/gpt-6.3-astra",
         "omni/model/gpt-5.3-codex-spark",
         "omni/model/payg/deepseek-flash-latest",
         "omni/model/payg/deepseek-v4.1-flash-1017",

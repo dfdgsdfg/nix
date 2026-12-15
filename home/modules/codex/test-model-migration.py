@@ -101,7 +101,9 @@ assert 'thinkingLevelMap' not in lite
 assert any(m['id'] == 'model/payg/gemini-3.5-flash-lite' for m in models)
 print('PASS: Gemini Flash-Lite subscription and paid catalog entries')
 
-for old, new in [('gpt-6.1-sol', 'gpt-6.2-sol'), ('gpt-6-astra', 'gpt-6.2-astra')]:
+for old, new in [('gpt-6.1-sol', 'gpt-6.2-sol'),
+                 ('gpt-6-astra', 'gpt-6.3-astra'),
+                 ('gpt-6.2-astra', 'gpt-6.3-astra')]:
     for prefix in ('', 'model/'):
         source = 'model = "' + prefix + old + '"\nmodel_reasoning_effort = "xhigh"\nservice_tier = "priority"\nprompt = "' + old + '"\n'
         migrated = tomllib.loads(codex.migrate_model_selections(source))
@@ -110,12 +112,13 @@ for old, new in [('gpt-6.1-sol', 'gpt-6.2-sol'), ('gpt-6-astra', 'gpt-6.2-astra'
         assert migrated['model_reasoning_effort'] == 'xhigh'
         assert migrated['service_tier'] == 'priority'
 assert managed['model_context_window'] == 272000
-for identity in ('gpt-6.2-sol', 'gpt-6.2-astra'):
+for identity in ('gpt-6.2-sol', 'gpt-6.3-astra'):
     entry = next(m for m in models if m['id'] == 'model/' + identity)
     assert entry['contextWindow'] == 272000
     assert entry['maxTokens'] == 32768
     assert 'ultra' not in entry['thinkingLevelMap']
-print('PASS: GPT-6.2 preserves effort, tier, prompts and managed capacity')
+assert [m for m in pi.SETTINGS_MANAGED['enabledModels'] if 'astra' in m] == ['omni/model/gpt-6.3-astra']
+print('PASS: Sol 6.2 and Astra 6.3 preserve effort, tier, prompts and managed capacity')
 
 hydrogen = next(m for m in models if m['id'] == 'model/payg/gemini-4-hydrogen')
 assert hydrogen['thinkingLevelMap']['xhigh'] == 'xhigh'
