@@ -8,6 +8,9 @@
     inputs.rex.homeManagerModules.default
   ];
 
+  # Avoid high idle iowait with io_uring (ghostty-org/ghostty#3224).
+  programs.ghostty.settings.async-backend = "epoll";
+
   services.rex.enable = true;
 
   modules.packages = {
