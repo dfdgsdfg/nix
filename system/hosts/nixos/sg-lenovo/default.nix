@@ -18,13 +18,19 @@ in
   imports = [
     ../../../profiles/nixos/desktop.nix
     ./hardware-configuration.nix
+    ./optimization.nix
     ./ssh.nix
     ./tether.nix
   ];
 
   boot.loader.systemd-boot = {
     enable = true;
-    configurationLimit = 10;
+    configurationLimit = 7;
+    # The menu limit alone does not remove old system profile GC roots.
+    extraInstallCommands = ''
+      ${config.nix.package}/bin/nix-env --profile /nix/var/nix/profiles/system \
+        --delete-generations +${toString config.boot.loader.systemd-boot.configurationLimit}
+    '';
   };
   boot.loader.efi.canTouchEfiVariables = true;
   networking.hostName = "sg-lenovo";
