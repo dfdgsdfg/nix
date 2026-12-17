@@ -2,6 +2,20 @@
 
 let
   discord = import ../../packages/discord.nix { inherit pkgs; };
+  # Use XWayland for Korean input through kime-xim, as with Discord.
+  slackWithXWayland = pkgs.symlinkJoin {
+    name = "slack-xwayland-${pkgs.slack.version}";
+    paths = [ pkgs.slack ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm "$out/bin/slack" "$out/share/applications/slack.desktop"
+      makeWrapper ${pkgs.slack}/bin/slack "$out/bin/slack" \
+        --unset NIXOS_OZONE_WL \
+        --add-flags '--ozone-platform=x11'
+      substitute ${pkgs.slack}/share/applications/slack.desktop "$out/share/applications/slack.desktop" \
+        --replace-fail '${pkgs.slack}/bin/slack' "$out/bin/slack"
+    '';
+  };
   upstreamBinaries = import ../../packages/upstream-binaries.nix { inherit lib pkgs; };
   localSend = upstreamBinaries.localsend;
   localSendPort = 53317;
@@ -129,7 +143,7 @@ in
    #vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by>
    #wget
    discord
-   slack
+   slackWithXWayland
    upstreamBinaries.telegram
    upstreamBinaries.zed
    bitwarden-desktop
