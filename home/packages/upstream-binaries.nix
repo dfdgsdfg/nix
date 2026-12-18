@@ -250,7 +250,7 @@ let
 
   zed = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "zed-editor";
-    version = "1.31.0";
+    version = "1.32.0";
 
     nativeBuildInputs = [
       pkgs.autoPatchelfHook
@@ -274,7 +274,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/zed-industries/zed/releases/download/v${version}/zed-linux-x86_64.tar.gz";
-      hash = "sha256-JMPn0AsGJx6fINcfS5v/mAnmoC2E9Nwowy+aqJwyK7c=";
+      hash = "sha256-zhZLPx+SzJRzecbB2tNZ0NesBf4UOaXvOH9N28KoIhw=";
     };
 
     installPhase = ''
