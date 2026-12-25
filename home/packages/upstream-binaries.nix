@@ -216,10 +216,10 @@ let
   tether =
     let
       pname = "tether";
-      version = "0.3.9";
+      version = "0.3.11";
       src = pkgs.fetchurl {
         url = "https://github.com/zackb/tether/releases/download/v${version}/tether-${version}-x86_64.AppImage";
-        hash = "sha256-7gnqHfK40VotDAfEP1v2Az5nMcbzxVMfbagZMwGfb+M=";
+        hash = "sha256-f32wWSePsRY1I6IoxEI2pPqLx8WVz9kEXG1KK0xNcPk=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
