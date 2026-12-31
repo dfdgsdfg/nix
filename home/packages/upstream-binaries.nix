@@ -175,11 +175,11 @@ let
 
   telegram = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "telegram-desktop";
-    version = "7.5.1";
+    version = "7.5.4";
 
     src = pkgs.fetchurl {
       url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/td-setup-linux-x64-${version}.tar.xz";
-      hash = "sha256-Y5eNuD3n4XRnTbAxjbOtiaxde+NVzYk8gQFwlYNRNIU=";
+      hash = "sha256-kEMUYKgJR4U85LWXTaOzD627uJaFVK4l2qW0MQDY2vk=";
     };
 
     # patchelf 0.15 moves .init without fixing Telegram's startup call.
