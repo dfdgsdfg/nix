@@ -18,10 +18,10 @@ let
 
   xtool = let
     pname = "xtool";
-    version = "1.24.0";
+    version = "1.27.0";
     src = pkgs.fetchurl {
       url = "https://github.com/xtool-org/xtool/releases/download/${version}/xtool-x86_64.AppImage";
-      hash = "sha256-2/2dchbwd8hMFxtojEFzw3wjyna/f9GF0amuilPatZ8=";
+      hash = "sha256-fKsvE64ZIlkJtks6gttAGPNgzlTddfWd5oZeZOoCXvM=";
     };
     appimageContents = pkgs.appimageTools.extract {
       inherit pname version src;
