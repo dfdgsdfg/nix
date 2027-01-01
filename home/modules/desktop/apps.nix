@@ -88,10 +88,10 @@ let
   orca =
     let
       pname = "orca";
-      version = "1.4.324";
+      version = "1.4.327";
       src = pkgs.fetchurl {
         url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-        hash = "sha256-Inga7vBi4wedvo5y+fPPPJTO7YJWrkbFN2PKV+Nu39M=";
+        hash = "sha256-xbUyOylNeelqpMrzfYpmBRqHQTTyG5kAy7lQ+ZOwISg=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
