@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
@@ -10,19 +10,42 @@
   services.thermald.enable = true;
   services.power-profiles-daemon.enable = true;
 
-  # Start balanced without holding the profile against GNOME or low-battery changes.
-  systemd.services.lenovo-balanced-profile = {
-    description = "Set the default Lenovo power profile to balanced";
+  services.upower.percentageLow = 20;
+
+  # Conservation mode can leave BAT0 discharging even with the adapter online.
+  systemd.services.lenovo-power-profile = {
+    description = "Select the Lenovo power profile from AC and battery status";
     wantedBy = [ "power-profiles-daemon.service" ];
     after = [ "power-profiles-daemon.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+    path = [ pkgs.power-profiles-daemon ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      if [[ $(</sys/class/power_supply/ADP0/online) == 1 ]]; then
+        profile=performance
+      elif (( $(</sys/class/power_supply/BAT0/capacity) <= ${toString config.services.upower.percentageLow} )); then
+        profile=power-saver
+      else
+        profile=balanced
+      fi
+      if [[ $(powerprofilesctl get) != "$profile" ]]; then
+        powerprofilesctl set "$profile"
+      fi
+    '';
+  };
+
+  # Reconcile missed firmware events and changes made by the desktop.
+  systemd.timers.lenovo-power-profile = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "30s";
+      OnUnitActiveSec = "1min";
+      AccuracySec = "5s";
     };
   };
 
   # Apply the charge limit when the IdeaPad driver binds, including after reloads.
   services.udev.extraRules = ''
+    ACTION=="change", SUBSYSTEM=="power_supply", KERNEL=="ADP0|BAT0", RUN+="${pkgs.systemd}/bin/systemctl --no-block start lenovo-power-profile.service"
     ACTION=="bind", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", TEST=="conservation_mode", ATTR{conservation_mode}="1"
   '';
 
