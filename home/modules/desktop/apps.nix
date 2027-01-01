@@ -103,6 +103,18 @@ let
         # libraries as the desktop app, but must bypass AppRun's GUI flags.
         runScript = "${appimageContents}/resources/bin/orca-ide";
       });
+      openWindow = pkgs.writeShellScript "orca-open" ''
+        set -eu
+        ${pkgs.systemd}/bin/systemctl --user start orca-serve.service
+        # Don't let `open` launch a competing app while the server starts.
+        for attempt in {1..30}; do
+          if ${cli}/bin/orca-ide status --json | ${pkgs.jq}/bin/jq -e '.result.runtime.reachable' >/dev/null; then
+            exec ${cli}/bin/orca-ide open
+          fi
+          ${pkgs.coreutils}/bin/sleep 1
+        done
+        exit 1
+      '';
     in
     pkgs.appimageTools.wrapType2 {
       inherit pname version src;
@@ -116,7 +128,9 @@ let
         cp -R ${appimageContents}/usr/share/icons $out/share/
         chmod u+w $out/share/icons/hicolor
         rm -f $out/share/icons/hicolor/icon-theme.cache
+        # Keep orca:// links on the native URL handler.
         makeWrapper $out/bin/orca $out/bin/orca-ui \
+          ${lib.optionalString (config.systemd.user.services ? orca-serve) ''--run 'if [ "$#" -eq 0 ]; then exec ${openWindow}; fi' ''}\
           --add-flags '--ozone-platform=x11' \
           --add-flags '--force-prefers-reduced-motion'
         ln -s ${cli}/bin/orca-ide $out/bin/orca-ide

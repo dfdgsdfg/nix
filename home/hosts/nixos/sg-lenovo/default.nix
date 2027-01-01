@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -15,16 +15,26 @@
   systemd.user.services.orca-serve = {
     Unit = {
       Description = "Orca IDE background server";
-      After = [ "graphical-session-pre.target" ];
+      After = [ "gnome-session-initialized.target" ];
       PartOf = [ "graphical-session.target" ];
       StartLimitIntervalSec = 900;
       StartLimitBurst = 5;
     };
 
     Service = {
-      # Electron can open a window in the running server for the same profile.
+      # Retry until GNOME exports DISPLAY; otherwise Orca locks the profile on Xvfb.
+      ExecStartPre = "${pkgs.coreutils}/bin/test -n \"\${DISPLAY}\"";
       Environment = "ORCA_SERVE_RUNTIME=electron";
       ExecStart = "%h/.local/bin/orca-ide serve --supervise --no-pairing --bind 127.0.0.1 --refuse-public";
+      # MAINPID is bwrap. Let its supervisor stop Electron gracefully before
+      # systemd tears down the wrapper; Electron moves to its own GNOME scope.
+      ExecStop = pkgs.writeShellScript "orca-serve-stop" ''
+        [[ -n "''${MAINPID:-}" ]] || exit 0
+        ${pkgs.procps}/bin/pkill -TERM -P "$MAINPID" -x orca-ide || exit 0
+        while kill -0 "$MAINPID" 2>/dev/null; do
+          ${pkgs.coreutils}/bin/sleep 0.2
+        done
+      '';
       Restart = "on-failure";
       RestartSec = 10;
       TimeoutStopSec = 90;
