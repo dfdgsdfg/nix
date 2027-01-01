@@ -8,6 +8,18 @@
   ];
 
   services.thermald.enable = true;
+  services.power-profiles-daemon.enable = true;
+
+  # Start balanced without holding the profile against GNOME or low-battery changes.
+  systemd.services.lenovo-balanced-profile = {
+    description = "Set the default Lenovo power profile to balanced";
+    wantedBy = [ "power-profiles-daemon.service" ];
+    after = [ "power-profiles-daemon.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+    };
+  };
 
   # Apply the charge limit when the IdeaPad driver binds, including after reloads.
   services.udev.extraRules = ''
