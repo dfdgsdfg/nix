@@ -102,16 +102,16 @@ let
   codexRelease = selectRelease "codex" {
     x86_64-linux = {
       target = "x86_64-unknown-linux-musl";
-      hash = "sha256-w1TQhxRSFUnxt/aN4AwezqsWcu9iH0IegDugVqelEBM=";
+      hash = "sha256-LLi8w5KrfVoY52e71zUPvYjUma2iXWunuq8z3BC3DLI=";
     };
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-YGE/T5LTGf/DBluMB7sTOQaerse44pBQxprtH1kiTvU=";
+      hash = "sha256-X5f30Awi3ngjv9LaVWGg92xER0m3sJF/1v+qM4MZNLE=";
     };
   };
   codex = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "codex";
-    version = "0.174.0";
+    version = "0.180.0";
 
     src = pkgs.fetchurl {
       url = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-package-${codexRelease.target}.tar.gz";
@@ -141,10 +141,10 @@ let
   localsend =
     let
       pname = "localsend";
-      version = "1.19.0";
+      version = "1.19.1";
       src = pkgs.fetchurl {
         url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}-linux-x86-64.AppImage";
-        hash = "sha256-5yzog4OjK+7JcBWDwi4pgDf3aD+VkM6ns6KB9YwuwrM=";
+        hash = "sha256-R1n/vg5r/hJv8nAlsVGoAzM+0Fr+l6lAe1RXgSpoAP8=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
@@ -175,11 +175,11 @@ let
 
   telegram = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "telegram-desktop";
-    version = "7.5.1";
+    version = "7.5.4";
 
     src = pkgs.fetchurl {
       url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/td-setup-linux-x64-${version}.tar.xz";
-      hash = "sha256-Y5eNuD3n4XRnTbAxjbOtiaxde+NVzYk8gQFwlYNRNIU=";
+      hash = "sha256-kEMUYKgJR4U85LWXTaOzD627uJaFVK4l2qW0MQDY2vk=";
     };
 
     # patchelf 0.15 moves .init without fixing Telegram's startup call.
@@ -216,10 +216,10 @@ let
   tether =
     let
       pname = "tether";
-      version = "0.3.9";
+      version = "0.3.12";
       src = pkgs.fetchurl {
         url = "https://github.com/zackb/tether/releases/download/v${version}/tether-${version}-x86_64.AppImage";
-        hash = "sha256-7gnqHfK40VotDAfEP1v2Az5nMcbzxVMfbagZMwGfb+M=";
+        hash = "sha256-v9iLNlio7UcyrC6Dkko1AVyUonSZ4SuEOTreWbK9PIw=";
       };
       appimageContents = pkgs.appimageTools.extract {
         inherit pname version src;
@@ -250,7 +250,7 @@ let
 
   zed = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "zed-editor";
-    version = "1.31.0";
+    version = "1.33.0";
 
     nativeBuildInputs = [
       pkgs.autoPatchelfHook
@@ -274,7 +274,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/zed-industries/zed/releases/download/v${version}/zed-linux-x86_64.tar.gz";
-      hash = "sha256-JMPn0AsGJx6fINcfS5v/mAnmoC2E9Nwowy+aqJwyK7c=";
+      hash = "sha256-b68UWNa3cxW5240eXSzo04vwsO0xtw1UarwEB2DaPro=";
     };
 
     installPhase = ''
